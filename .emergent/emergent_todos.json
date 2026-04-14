@@ -1,0 +1,42 @@
+[
+  {
+    "content": "Phase 1: Download Kaggle dataset and explore data",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 1: Build ETL pipeline (clean, transform, load to PostgreSQL)",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 1: Create PostgreSQL schema optimized for analytics",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 1: Generate Power BI SQL export file",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 1: Test core POC end-to-end",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: Build FastAPI backend with PostgreSQL",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: Design professional UI (call design_agent)",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: Build React dashboard with interactive charts",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: Add bilingual support (EN/DE)",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: End-to-end testing",
+    "status": "pending"
+  }
+]
