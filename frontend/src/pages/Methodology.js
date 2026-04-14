@@ -39,7 +39,7 @@ function Methodology() {
           <h3 className="text-lg font-medium text-foreground mb-2">2. Data Cleaning & Transformation</h3>
           <ul className="list-disc list-inside space-y-2 mb-3">
             <li><strong>Removed invalid data:</strong> Filtered out listings with missing critical fields (rent, area, city)</li>
-            <li><strong>Outlier removal:</strong> Excluded unrealistic values (rent <€100 or >€10,000, area <10m² or >500m²)</li>
+            <li><strong>Outlier removal:</strong> Excluded unrealistic values (rent &lt;€100 or &gt;€10,000, area &lt;10m² or &gt;500m²)</li>
             <li><strong>Data type conversion:</strong> Standardized numeric fields, boolean flags, and date formats</li>
             <li><strong>Computed fields:</strong> Calculated price per square meter (base_rent / living_area)</li>
             <li><strong>Retention rate:</strong> 99.9% of original data retained after cleaning</li>
