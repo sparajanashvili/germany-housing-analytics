@@ -1,27 +1,11 @@
 [
   {
-    "content": "Phase 1: Download Kaggle dataset and explore data",
-    "status": "in_progress"
-  },
-  {
-    "content": "Phase 1: Build ETL pipeline (clean, transform, load to PostgreSQL)",
-    "status": "pending"
-  },
-  {
-    "content": "Phase 1: Create PostgreSQL schema optimized for analytics",
-    "status": "pending"
-  },
-  {
-    "content": "Phase 1: Generate Power BI SQL export file",
-    "status": "pending"
-  },
-  {
-    "content": "Phase 1: Test core POC end-to-end",
-    "status": "pending"
+    "content": "Phase 1: All POC tasks completed",
+    "status": "completed"
   },
   {
     "content": "Phase 2: Build FastAPI backend with PostgreSQL",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Phase 2: Design professional UI (call design_agent)",
@@ -37,6 +21,10 @@
   },
   {
     "content": "Phase 2: End-to-end testing",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 4: Remove all Emergent branding and add author attribution (Soso Parajanashvili)",
     "status": "pending"
   }
 ]

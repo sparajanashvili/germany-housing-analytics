@@ -79,4 +79,6 @@ agenthub/agents/youtube/db
 memory/test_credentials.md
 
 # Mobile development
-android-sdk/
+android-sdk/exports/german_housing_powerbi.csv
+data/cleaned_housing_data.csv
+data/immo_data.csv
