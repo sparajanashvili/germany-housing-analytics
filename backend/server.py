@@ -238,6 +238,17 @@ async def search_listings(
         "results": listings
     }
 
+@api_router.get("/stats/trends")
+async def get_trends():
+    """Get year-over-year trends"""
+    if 'yearly_trends' in stats_cache:
+        return {
+            "yearly_trends": stats_cache['yearly_trends'],
+            "berlin_yearly": stats_cache.get('berlin_yearly', []),
+            "city_trends": stats_cache.get('city_trends', [])
+        }
+    return {"yearly_trends": [], "berlin_yearly": [], "city_trends": []}
+
 @api_router.get("/download/powerbi-csv")
 async def download_powerbi_csv():
     """Download Power BI CSV file"""

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import './i18n';
 import './App.css';
 import Overview from './pages/Overview';
+import Trends from './pages/Trends';
 import BerlinAnalysis from './pages/BerlinAnalysis';
 import CityComparison from './pages/CityComparison';
 import DataExplorer from './pages/DataExplorer';
@@ -19,6 +20,7 @@ function App() {
 
   const navItems = [
     { path: '/', key: 'overview' },
+    { path: '/trends', key: 'trends' },
     { path: '/berlin', key: 'berlin' },
     { path: '/compare', key: 'compare' },
     { path: '/explorer', key: 'explorer' },
@@ -74,6 +76,7 @@ function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Overview />} />
+            <Route path="/trends" element={<Trends />} />
             <Route path="/berlin" element={<BerlinAnalysis />} />
             <Route path="/compare" element={<CityComparison />} />
             <Route path="/explorer" element={<DataExplorer />} />

@@ -352,5 +352,269 @@
       "rent_range": "> 2000",
       "count": 1032
     }
+  ],
+  "yearly_trends": [
+    {
+      "year": 2018,
+      "listings": 46778,
+      "avg_rent": 644.98,
+      "median_rent": 480.0,
+      "avg_area": 75.37,
+      "avg_price_sqm": 8.38
+    },
+    {
+      "year": 2019,
+      "listings": 142541,
+      "avg_rent": 644.16,
+      "median_rent": 490.0,
+      "avg_area": 73.38,
+      "avg_price_sqm": 8.71
+    },
+    {
+      "year": 2020,
+      "listings": 79176,
+      "avg_rent": 652.79,
+      "median_rent": 495.0,
+      "avg_area": 72.57,
+      "avg_price_sqm": 9.04
+    }
+  ],
+  "berlin_yearly": [
+    {
+      "year": 2018,
+      "listings": 1990,
+      "avg_rent": 1169.22,
+      "median_rent": 970.0,
+      "avg_area": 85.81,
+      "avg_price_sqm": 13.7
+    },
+    {
+      "year": 2019,
+      "listings": 5612,
+      "avg_rent": 1136.05,
+      "median_rent": 900.0,
+      "avg_area": 81.11,
+      "avg_price_sqm": 14.08
+    },
+    {
+      "year": 2020,
+      "listings": 2786,
+      "avg_rent": 1171.5,
+      "median_rent": 994.26,
+      "avg_area": 78.96,
+      "avg_price_sqm": 15.44
+    }
+  ],
+  "city_trends": [
+    {
+      "city": "Leipzig",
+      "year": 2018,
+      "listings": 2522,
+      "avg_rent": 606.48,
+      "avg_price_sqm": 7.73
+    },
+    {
+      "city": "Leipzig",
+      "year": 2019,
+      "listings": 7116,
+      "avg_rent": 597.78,
+      "avg_price_sqm": 7.94
+    },
+    {
+      "city": "Leipzig",
+      "year": 2020,
+      "listings": 4081,
+      "avg_rent": 605.74,
+      "avg_price_sqm": 8.02
+    },
+    {
+      "city": "Chemnitz",
+      "year": 2018,
+      "listings": 2501,
+      "avg_rent": 327.34,
+      "avg_price_sqm": 5.14
+    },
+    {
+      "city": "Chemnitz",
+      "year": 2019,
+      "listings": 6407,
+      "avg_rent": 326.02,
+      "avg_price_sqm": 5.18
+    },
+    {
+      "city": "Chemnitz",
+      "year": 2020,
+      "listings": 3649,
+      "avg_rent": 324.95,
+      "avg_price_sqm": 5.21
+    },
+    {
+      "city": "Berlin",
+      "year": 2018,
+      "listings": 1990,
+      "avg_rent": 1169.22,
+      "avg_price_sqm": 13.7
+    },
+    {
+      "city": "Berlin",
+      "year": 2019,
+      "listings": 5612,
+      "avg_rent": 1136.05,
+      "avg_price_sqm": 14.08
+    },
+    {
+      "city": "Berlin",
+      "year": 2020,
+      "listings": 2786,
+      "avg_rent": 1171.5,
+      "avg_price_sqm": 15.44
+    },
+    {
+      "city": "Dresden",
+      "year": 2018,
+      "listings": 1248,
+      "avg_rent": 641.18,
+      "avg_price_sqm": 8.75
+    },
+    {
+      "city": "Dresden",
+      "year": 2019,
+      "listings": 4082,
+      "avg_rent": 622.4,
+      "avg_price_sqm": 8.84
+    },
+    {
+      "city": "Dresden",
+      "year": 2020,
+      "listings": 2186,
+      "avg_rent": 646.68,
+      "avg_price_sqm": 9.23
+    },
+    {
+      "city": "Magdeburg",
+      "year": 2018,
+      "listings": 841,
+      "avg_rent": 431.4,
+      "avg_price_sqm": 6.36
+    },
+    {
+      "city": "Magdeburg",
+      "year": 2019,
+      "listings": 2432,
+      "avg_rent": 421.39,
+      "avg_price_sqm": 6.37
+    },
+    {
+      "city": "Magdeburg",
+      "year": 2020,
+      "listings": 1586,
+      "avg_rent": 415.77,
+      "avg_price_sqm": 6.32
+    },
+    {
+      "city": "Halle_Saale",
+      "year": 2018,
+      "listings": 761,
+      "avg_rent": 419.74,
+      "avg_price_sqm": 6.3
+    },
+    {
+      "city": "Halle_Saale",
+      "year": 2019,
+      "listings": 2357,
+      "avg_rent": 392.84,
+      "avg_price_sqm": 6.24
+    },
+    {
+      "city": "Halle_Saale",
+      "year": 2020,
+      "listings": 1445,
+      "avg_rent": 385.54,
+      "avg_price_sqm": 6.31
+    },
+    {
+      "city": "M\u00fcnchen",
+      "year": 2018,
+      "listings": 701,
+      "avg_rent": 1799.67,
+      "avg_price_sqm": 21.94
+    },
+    {
+      "city": "M\u00fcnchen",
+      "year": 2019,
+      "listings": 2323,
+      "avg_rent": 1722.84,
+      "avg_price_sqm": 23.04
+    },
+    {
+      "city": "M\u00fcnchen",
+      "year": 2020,
+      "listings": 1351,
+      "avg_rent": 1776.04,
+      "avg_price_sqm": 25.4
+    },
+    {
+      "city": "Essen",
+      "year": 2018,
+      "listings": 717,
+      "avg_rent": 569.34,
+      "avg_price_sqm": 7.39
+    },
+    {
+      "city": "Essen",
+      "year": 2019,
+      "listings": 2354,
+      "avg_rent": 542.28,
+      "avg_price_sqm": 7.62
+    },
+    {
+      "city": "Essen",
+      "year": 2020,
+      "listings": 1278,
+      "avg_rent": 548.49,
+      "avg_price_sqm": 7.91
+    },
+    {
+      "city": "Frankfurt_am_Main",
+      "year": 2018,
+      "listings": 745,
+      "avg_rent": 1475.99,
+      "avg_price_sqm": 17.88
+    },
+    {
+      "city": "Frankfurt_am_Main",
+      "year": 2019,
+      "listings": 2309,
+      "avg_rent": 1445.48,
+      "avg_price_sqm": 18.29
+    },
+    {
+      "city": "Frankfurt_am_Main",
+      "year": 2020,
+      "listings": 1234,
+      "avg_rent": 1394.45,
+      "avg_price_sqm": 20.37
+    },
+    {
+      "city": "Hamburg",
+      "year": 2018,
+      "listings": 673,
+      "avg_rent": 1208.61,
+      "avg_price_sqm": 13.96
+    },
+    {
+      "city": "Hamburg",
+      "year": 2019,
+      "listings": 1970,
+      "avg_rent": 1166.17,
+      "avg_price_sqm": 14.1
+    },
+    {
+      "city": "Hamburg",
+      "year": 2020,
+      "listings": 1113,
+      "avg_rent": 1199.11,
+      "avg_price_sqm": 14.95
+    }
   ]
 }

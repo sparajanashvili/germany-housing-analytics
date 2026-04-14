@@ -59,7 +59,7 @@ function Overview() {
                 {t('overview.title')}
               </h1>
               <p className="text-base md:text-lg text-muted-foreground mb-2">
-                <strong>Data Analysis:</strong> Market segmentation • Statistical insights • Business intelligence
+                <strong>Time-Series Analysis (2018-2020):</strong> Market trends • Statistical insights • Business intelligence
               </p>
               <p className="text-sm text-muted-foreground mb-6">
                 268,495 listings analyzed • SQL Analytics • Python (Pandas) • Power BI Integration

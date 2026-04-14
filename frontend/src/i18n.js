@@ -7,6 +7,7 @@ const resources = {
       // Navigation
       nav: {
         overview: 'Overview',
+        trends: 'Market Trends',
         berlin: 'Berlin Analysis',
         compare: 'City Comparison',
         explorer: 'Data Explorer',
@@ -94,6 +95,7 @@ const resources = {
       // Navigation
       nav: {
         overview: 'Überblick',
+        trends: 'Markttrends',
         berlin: 'Berlin-Analyse',
         compare: 'Städtevergleich',
         explorer: 'Daten-Explorer',
