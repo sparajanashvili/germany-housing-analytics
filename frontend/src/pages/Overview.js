@@ -58,8 +58,11 @@ function Overview() {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight mb-4">
                 {t('overview.title')}
               </h1>
-              <p className="text-base md:text-lg text-muted-foreground mb-6">
-                {t('overview.subtitle')}
+              <p className="text-base md:text-lg text-muted-foreground mb-2">
+                <strong>Data Analysis:</strong> Market segmentation • Statistical insights • Business intelligence
+              </p>
+              <p className="text-sm text-muted-foreground mb-6">
+                268,495 listings analyzed • SQL Analytics • Python (Pandas) • Power BI Integration
               </p>
               <div className="flex flex-wrap gap-3">
                 <a href="/methodology" className="px-5 py-2.5 bg-secondary text-foreground rounded-lg hover:bg-secondary/80 transition-colors font-medium text-sm">

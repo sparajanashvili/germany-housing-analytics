@@ -89,11 +89,12 @@ function App() {
               <p className="font-medium text-foreground">{t('common.author')}</p>
               <p>{t('common.dataset_attribution')}</p>
               <div className="flex items-center justify-center gap-2 flex-wrap">
-                <span className="px-2 py-1 bg-secondary rounded text-xs">PostgreSQL</span>
-                <span className="px-2 py-1 bg-secondary rounded text-xs">FastAPI</span>
-                <span className="px-2 py-1 bg-secondary rounded text-xs">React</span>
-                <span className="px-2 py-1 bg-secondary rounded text-xs">Recharts</span>
+                <span className="px-2 py-1 bg-secondary rounded text-xs">SQL Analytics</span>
+                <span className="px-2 py-1 bg-secondary rounded text-xs">Python (Pandas)</span>
+                <span className="px-2 py-1 bg-secondary rounded text-xs">Statistical Analysis</span>
                 <span className="px-2 py-1 bg-secondary rounded text-xs">Power BI</span>
+                <span className="px-2 py-1 bg-secondary rounded text-xs">Data Visualization</span>
+                <span className="px-2 py-1 bg-secondary rounded text-xs">ETL Pipeline</span>
               </div>
             </div>
           </div>
