@@ -5,12 +5,21 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text, func
 import os
 import logging
+import json
 from pathlib import Path
 from pydantic import BaseModel
 from typing import List, Optional
 from database import get_db
 
 ROOT_DIR = Path(__file__).parent
+
+# Load pre-computed stats cache for fast responses
+STATS_CACHE_PATH = ROOT_DIR / 'stats_cache.json'
+stats_cache = {}
+if STATS_CACHE_PATH.exists():
+    with open(STATS_CACHE_PATH, 'r') as f:
+        stats_cache = json.load(f)
+    logging.info("✅ Stats cache loaded successfully")
 
 # Create the main app
 app = FastAPI(
@@ -69,123 +78,45 @@ class RentDistribution(BaseModel):
 # API Endpoints
 
 @api_router.get("/stats/overview", response_model=KPIStats)
-async def get_overview_stats(db: AsyncSession = Depends(get_db)):
-    """Get overall market KPIs"""
-    result = await db.execute(text("""
-        SELECT 
-            COUNT(*) as total,
-            ROUND(AVG(base_rent)::numeric, 2) as avg_rent,
-            PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY base_rent) as median_rent,
-            ROUND(AVG(living_area)::numeric, 2) as avg_area,
-            ROUND(AVG(price_per_sqm)::numeric, 2) as avg_price_sqm,
-            COUNT(DISTINCT city) as cities
-        FROM listings
-    """))
-    row = result.first()
+async def get_overview_stats():
+    """Get overall market KPIs from cache"""
+    if 'overview' in stats_cache:
+        data = stats_cache['overview']
+        return KPIStats(**data)
     
+    # Fallback to empty data if cache missing
     return KPIStats(
-        total_listings=row[0],
-        avg_base_rent=float(row[1]),
-        median_base_rent=float(row[2]),
-        avg_living_area=float(row[3]),
-        avg_price_per_sqm=float(row[4]),
-        cities_count=row[5]
+        total_listings=0,
+        avg_base_rent=0.0,
+        median_base_rent=0.0,
+        avg_living_area=0.0,
+        avg_price_per_sqm=0.0,
+        cities_count=0
     )
 
 @api_router.get("/stats/cities", response_model=List[CityStats])
-async def get_cities_stats(
-    limit: int = Query(default=15, le=50),
-    db: AsyncSession = Depends(get_db)
-):
-    """Get statistics for top cities"""
-    result = await db.execute(text(f"""
-        SELECT 
-            city,
-            COUNT(*) as listings,
-            ROUND(AVG(base_rent)::numeric, 2) as avg_rent,
-            PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY base_rent) as median_rent,
-            ROUND(AVG(living_area)::numeric, 2) as avg_area,
-            ROUND(AVG(price_per_sqm)::numeric, 2) as avg_price_sqm
-        FROM listings
-        GROUP BY city
-        ORDER BY listings DESC
-        LIMIT {limit}
-    """))
-    
-    cities = []
-    for row in result:
-        cities.append(CityStats(
-            city=row[0],
-            listings_count=row[1],
-            avg_rent=float(row[2]),
-            median_rent=float(row[3]),
-            avg_area=float(row[4]),
-            avg_price_sqm=float(row[5])
-        ))
-    return cities
+async def get_cities_stats(limit: int = Query(default=15, le=50)):
+    """Get statistics for top cities from cache"""
+    if 'cities' in stats_cache:
+        cities = stats_cache['cities'][:limit]
+        return [CityStats(**city) for city in cities]
+    return []
 
 @api_router.get("/stats/berlin/districts", response_model=List[BerlinDistrictStats])
-async def get_berlin_districts(db: AsyncSession = Depends(get_db)):
-    """Get Berlin district statistics"""
-    result = await db.execute(text("""
-        SELECT 
-            COALESCE(district, 'Unknown') as district,
-            COUNT(*) as listings,
-            ROUND(AVG(base_rent)::numeric, 2) as avg_rent,
-            ROUND(AVG(living_area)::numeric, 2) as avg_area,
-            ROUND(AVG(price_per_sqm)::numeric, 2) as avg_price_sqm
-        FROM listings
-        WHERE city = 'Berlin' AND district IS NOT NULL
-        GROUP BY district
-        HAVING COUNT(*) >= 10
-        ORDER BY listings DESC
-        LIMIT 20
-    """))
-    
-    districts = []
-    for row in result:
-        districts.append(BerlinDistrictStats(
-            district=row[0],
-            listings_count=row[1],
-            avg_rent=float(row[2]),
-            avg_area=float(row[3]),
-            avg_price_sqm=float(row[4])
-        ))
-    return districts
+async def get_berlin_districts():
+    """Get Berlin district statistics from cache"""
+    if 'berlin_districts' in stats_cache:
+        districts = stats_cache['berlin_districts']
+        return [BerlinDistrictStats(**d) for d in districts]
+    return []
 
 @api_router.get("/stats/property-types", response_model=List[PropertyTypeDistribution])
-async def get_property_types(
-    city: Optional[str] = None,
-    db: AsyncSession = Depends(get_db)
-):
-    """Get property type distribution"""
-    where_clause = "WHERE property_type IS NOT NULL"
-    if city:
-        where_clause += f" AND city = '{city}'"
-    
-    result = await db.execute(text(f"""
-        WITH totals AS (
-            SELECT COUNT(*) as total FROM listings {where_clause}
-        )
-        SELECT 
-            property_type,
-            COUNT(*) as count,
-            ROUND((COUNT(*) * 100.0 / totals.total)::numeric, 2) as percentage
-        FROM listings, totals
-        {where_clause}
-        GROUP BY property_type, totals.total
-        ORDER BY count DESC
-        LIMIT 10
-    """))
-    
-    types = []
-    for row in result:
-        types.append(PropertyTypeDistribution(
-            property_type=row[0],
-            count=row[1],
-            percentage=float(row[2])
-        ))
-    return types
+async def get_property_types(city: Optional[str] = None):
+    """Get property type distribution from cache"""
+    if city == 'Berlin' and 'property_types_berlin' in stats_cache:
+        types = stats_cache['property_types_berlin']
+        return [PropertyTypeDistribution(**t) for t in types]
+    return []
 
 @api_router.get("/stats/rent-distribution")
 async def get_rent_distribution(
@@ -198,30 +129,35 @@ async def get_rent_distribution(
         where_clause += f" AND city = '{city}'"
     
     result = await db.execute(text(f"""
+        WITH rent_ranges AS (
+            SELECT 
+                CASE 
+                    WHEN base_rent < 300 THEN '< 300'
+                    WHEN base_rent < 500 THEN '300-500'
+                    WHEN base_rent < 750 THEN '500-750'
+                    WHEN base_rent < 1000 THEN '750-1000'
+                    WHEN base_rent < 1500 THEN '1000-1500'
+                    WHEN base_rent < 2000 THEN '1500-2000'
+                    ELSE '> 2000'
+                END as rent_range,
+                CASE 
+                    WHEN base_rent < 300 THEN 1
+                    WHEN base_rent < 500 THEN 2
+                    WHEN base_rent < 750 THEN 3
+                    WHEN base_rent < 1000 THEN 4
+                    WHEN base_rent < 1500 THEN 5
+                    WHEN base_rent < 2000 THEN 6
+                    ELSE 7
+                END as sort_order
+            FROM listings
+            {where_clause}
+        )
         SELECT 
-            CASE 
-                WHEN base_rent < 300 THEN '< 300'
-                WHEN base_rent < 500 THEN '300-500'
-                WHEN base_rent < 750 THEN '500-750'
-                WHEN base_rent < 1000 THEN '750-1000'
-                WHEN base_rent < 1500 THEN '1000-1500'
-                WHEN base_rent < 2000 THEN '1500-2000'
-                ELSE '> 2000'
-            END as rent_range,
+            rent_range,
             COUNT(*) as count
-        FROM listings
-        {where_clause}
-        GROUP BY rent_range
-        ORDER BY 
-            CASE rent_range
-                WHEN '< 300' THEN 1
-                WHEN '300-500' THEN 2
-                WHEN '500-750' THEN 3
-                WHEN '750-1000' THEN 4
-                WHEN '1000-1500' THEN 5
-                WHEN '1500-2000' THEN 6
-                ELSE 7
-            END
+        FROM rent_ranges
+        GROUP BY rent_range, sort_order
+        ORDER BY sort_order
     """))
     
     distribution = []

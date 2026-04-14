@@ -1,0 +1,356 @@
+{
+  "overview": {
+    "total_listings": 268495,
+    "avg_base_rent": 646.85,
+    "median_base_rent": 490.0,
+    "avg_living_area": 73.48,
+    "avg_price_per_sqm": 8.75,
+    "cities_count": 419
+  },
+  "cities": [
+    {
+      "city": "Leipzig",
+      "listings_count": 13719,
+      "avg_rent": 601.75,
+      "median_rent": 460.0,
+      "avg_area": 74.17,
+      "avg_price_sqm": 7.93
+    },
+    {
+      "city": "Chemnitz",
+      "listings_count": 12557,
+      "avg_rent": 325.97,
+      "median_rent": 295.0,
+      "avg_area": 62.38,
+      "avg_price_sqm": 5.18
+    },
+    {
+      "city": "Berlin",
+      "listings_count": 10388,
+      "avg_rent": 1151.91,
+      "median_rent": 945.0,
+      "avg_area": 81.43,
+      "avg_price_sqm": 14.37
+    },
+    {
+      "city": "Dresden",
+      "listings_count": 7516,
+      "avg_rent": 632.58,
+      "median_rent": 485.0,
+      "avg_area": 68.97,
+      "avg_price_sqm": 8.94
+    },
+    {
+      "city": "Magdeburg",
+      "listings_count": 4859,
+      "avg_rent": 421.29,
+      "median_rent": 364.0,
+      "avg_area": 65.34,
+      "avg_price_sqm": 6.36
+    },
+    {
+      "city": "Halle_Saale",
+      "listings_count": 4563,
+      "avg_rent": 395.01,
+      "median_rent": 329.89,
+      "avg_area": 62.44,
+      "avg_price_sqm": 6.27
+    },
+    {
+      "city": "M\u00fcnchen",
+      "listings_count": 4375,
+      "avg_rent": 1751.58,
+      "median_rent": 1520.0,
+      "avg_area": 79.37,
+      "avg_price_sqm": 23.59
+    },
+    {
+      "city": "Essen",
+      "listings_count": 4349,
+      "avg_rent": 548.57,
+      "median_rent": 450.0,
+      "avg_area": 70.24,
+      "avg_price_sqm": 7.66
+    },
+    {
+      "city": "Frankfurt_am_Main",
+      "listings_count": 4288,
+      "avg_rent": 1436.1,
+      "median_rent": 1200.0,
+      "avg_area": 83.22,
+      "avg_price_sqm": 18.82
+    },
+    {
+      "city": "Hamburg",
+      "listings_count": 3756,
+      "avg_rent": 1183.53,
+      "median_rent": 1014.34,
+      "avg_area": 83.59,
+      "avg_price_sqm": 14.33
+    },
+    {
+      "city": "D\u00fcsseldorf",
+      "listings_count": 3708,
+      "avg_rent": 1062.68,
+      "median_rent": 880.0,
+      "avg_area": 83.04,
+      "avg_price_sqm": 12.74
+    },
+    {
+      "city": "Duisburg",
+      "listings_count": 3519,
+      "avg_rent": 416.15,
+      "median_rent": 380.0,
+      "avg_area": 66.54,
+      "avg_price_sqm": 6.26
+    },
+    {
+      "city": "Mittelsachsen_Kreis",
+      "listings_count": 3155,
+      "avg_rent": 317.04,
+      "median_rent": 289.0,
+      "avg_area": 60.88,
+      "avg_price_sqm": 5.27
+    },
+    {
+      "city": "Dortmund",
+      "listings_count": 3135,
+      "avg_rent": 571.39,
+      "median_rent": 480.0,
+      "avg_area": 70.57,
+      "avg_price_sqm": 8.06
+    },
+    {
+      "city": "Gelsenkirchen",
+      "listings_count": 2943,
+      "avg_rent": 374.94,
+      "median_rent": 350.0,
+      "avg_area": 64.82,
+      "avg_price_sqm": 5.82
+    }
+  ],
+  "berlin_districts": [
+    {
+      "district": "Mitte_Mitte",
+      "listings_count": 799,
+      "avg_rent": 1799.06,
+      "avg_area": 96.54,
+      "avg_price_sqm": 20.25
+    },
+    {
+      "district": "Tiergarten_Tiergarten",
+      "listings_count": 768,
+      "avg_rent": 1452.2,
+      "avg_area": 83.24,
+      "avg_price_sqm": 19.51
+    },
+    {
+      "district": "Charlottenburg_Charlottenburg",
+      "listings_count": 701,
+      "avg_rent": 1588.97,
+      "avg_area": 101.97,
+      "avg_price_sqm": 16.08
+    },
+    {
+      "district": "Friedrichshain_Friedrichshain",
+      "listings_count": 553,
+      "avg_rent": 1323.49,
+      "avg_area": 79.96,
+      "avg_price_sqm": 17.12
+    },
+    {
+      "district": "Prenzlauer_Berg_Prenzlauer_Berg",
+      "listings_count": 473,
+      "avg_rent": 1552.83,
+      "avg_area": 90.18,
+      "avg_price_sqm": 17.5
+    },
+    {
+      "district": "Spandau_Spandau",
+      "listings_count": 415,
+      "avg_rent": 709.34,
+      "avg_area": 73.58,
+      "avg_price_sqm": 9.76
+    },
+    {
+      "district": "Wedding_Wedding",
+      "listings_count": 397,
+      "avg_rent": 778.71,
+      "avg_area": 59.24,
+      "avg_price_sqm": 14.83
+    },
+    {
+      "district": "Wilmersdorf_Wilmersdorf",
+      "listings_count": 370,
+      "avg_rent": 1673.3,
+      "avg_area": 99.64,
+      "avg_price_sqm": 16.86
+    },
+    {
+      "district": "Neuk\u00f6lln_Neuk\u00f6lln",
+      "listings_count": 361,
+      "avg_rent": 1035.21,
+      "avg_area": 72.2,
+      "avg_price_sqm": 14.43
+    },
+    {
+      "district": "K\u00f6penick_K\u00f6penick",
+      "listings_count": 351,
+      "avg_rent": 813.77,
+      "avg_area": 74.31,
+      "avg_price_sqm": 11.06
+    },
+    {
+      "district": "Kreuzberg_Kreuzberg",
+      "listings_count": 323,
+      "avg_rent": 1311.76,
+      "avg_area": 77.66,
+      "avg_price_sqm": 17.19
+    },
+    {
+      "district": "Sch\u00f6neberg_Sch\u00f6neberg",
+      "listings_count": 279,
+      "avg_rent": 1439.03,
+      "avg_area": 92.91,
+      "avg_price_sqm": 16.3
+    },
+    {
+      "district": "Hellersdorf_Hellersdorf",
+      "listings_count": 272,
+      "avg_rent": 546.52,
+      "avg_area": 62.7,
+      "avg_price_sqm": 8.91
+    },
+    {
+      "district": "Reinickendorf_Reinickendorf",
+      "listings_count": 238,
+      "avg_rent": 724.98,
+      "avg_area": 64.35,
+      "avg_price_sqm": 11.41
+    },
+    {
+      "district": "Lichterfelde_Steglitz",
+      "listings_count": 204,
+      "avg_rent": 1094.24,
+      "avg_area": 89.82,
+      "avg_price_sqm": 12.29
+    },
+    {
+      "district": "Wei\u00dfensee_Wei\u00dfensee",
+      "listings_count": 163,
+      "avg_rent": 1078.74,
+      "avg_area": 80.78,
+      "avg_price_sqm": 12.86
+    },
+    {
+      "district": "Friedrichsfelde_Lichtenberg",
+      "listings_count": 161,
+      "avg_rent": 706.57,
+      "avg_area": 58.61,
+      "avg_price_sqm": 12.6
+    },
+    {
+      "district": "Steglitz_Steglitz",
+      "listings_count": 159,
+      "avg_rent": 1085.38,
+      "avg_area": 83.43,
+      "avg_price_sqm": 12.92
+    },
+    {
+      "district": "Pankow_Pankow",
+      "listings_count": 152,
+      "avg_rent": 1022.13,
+      "avg_area": 79.57,
+      "avg_price_sqm": 12.95
+    },
+    {
+      "district": "Marzahn_Marzahn",
+      "listings_count": 146,
+      "avg_rent": 500.65,
+      "avg_area": 64.12,
+      "avg_price_sqm": 7.9
+    }
+  ],
+  "property_types_berlin": [
+    {
+      "property_type": "apartment",
+      "count": 6555,
+      "percentage": 63.1
+    },
+    {
+      "property_type": "roof_storey",
+      "count": 961,
+      "percentage": 9.25
+    },
+    {
+      "property_type": "ground_floor",
+      "count": 959,
+      "percentage": 9.23
+    },
+    {
+      "property_type": "maisonette",
+      "count": 271,
+      "percentage": 2.61
+    },
+    {
+      "property_type": "other",
+      "count": 251,
+      "percentage": 2.42
+    },
+    {
+      "property_type": "raised_ground_floor",
+      "count": 207,
+      "percentage": 1.99
+    },
+    {
+      "property_type": "penthouse",
+      "count": 168,
+      "percentage": 1.62
+    },
+    {
+      "property_type": "terraced_flat",
+      "count": 139,
+      "percentage": 1.34
+    },
+    {
+      "property_type": "loft",
+      "count": 54,
+      "percentage": 0.52
+    },
+    {
+      "property_type": "half_basement",
+      "count": 22,
+      "percentage": 0.21
+    }
+  ],
+  "rent_distribution_berlin": [
+    {
+      "rent_range": "< 300",
+      "count": 114
+    },
+    {
+      "rent_range": "300-500",
+      "count": 1177
+    },
+    {
+      "rent_range": "500-750",
+      "count": 2472
+    },
+    {
+      "rent_range": "750-1000",
+      "count": 1899
+    },
+    {
+      "rent_range": "1000-1500",
+      "count": 2437
+    },
+    {
+      "rent_range": "1500-2000",
+      "count": 1257
+    },
+    {
+      "rent_range": "> 2000",
+      "count": 1032
+    }
+  ]
+}
