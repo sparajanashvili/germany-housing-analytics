@@ -36,7 +36,7 @@ function App() {
               {/* Logo */}
               <div className="flex-shrink-0">
                 <h1 className="text-lg font-bold text-foreground">German Housing Analytics</h1>
-                <p className="text-xs text-muted-foreground">Berlin Focus • 2019 Dataset</p>
+                <p className="text-xs text-muted-foreground">by Soso Parajanashvili</p>
               </div>
 
               {/* Desktop Navigation */}

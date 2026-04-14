@@ -24,9 +24,15 @@ function DataExplorer() {
       setError(null);
       
       const params = new URLSearchParams();
-      Object.entries(filters).forEach(([key, value]) => {
-        if (value) params.append(key, value);
-      });
+      // Capitalize first letter for city names (Berlin, Munich, etc.)
+      if (filters.city) {
+        const cityName = filters.city.charAt(0).toUpperCase() + filters.city.slice(1).toLowerCase();
+        params.append('city', cityName);
+      }
+      if (filters.min_rent) params.append('min_rent', filters.min_rent);
+      if (filters.max_rent) params.append('max_rent', filters.max_rent);
+      if (filters.min_area) params.append('min_area', filters.min_area);
+      if (filters.max_area) params.append('max_area', filters.max_area);
       params.append('limit', '100');
 
       const res = await fetch(`${API}/listings/search?${params}`);
