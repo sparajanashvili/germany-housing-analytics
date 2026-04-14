@@ -1,0 +1,11 @@
+# Files to exclude from Vercel deployment
+node_modules/
+.env
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+venv/
+.venv/
+data/raw/*.csv
+exports/*.csv
