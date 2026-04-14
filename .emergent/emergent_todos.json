@@ -1,7 +1,7 @@
 [
   {
     "content": "Phase 1: Download Kaggle dataset and explore data",
-    "status": "pending"
+    "status": "in_progress"
   },
   {
     "content": "Phase 1: Build ETL pipeline (clean, transform, load to PostgreSQL)",
