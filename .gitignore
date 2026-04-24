@@ -86,3 +86,12 @@ exports/german_housing_powerbi.csv
 frontend/node_modules/.cache/default-development/0.pack
 german-housing-analytics.tar.gz
 german-housing-complete.tar.gz
+-e 
+# Environment and credential files
+.env
+.env.*
+*.env
+credentials.json
+*.pem
+*.key
+.credentials
