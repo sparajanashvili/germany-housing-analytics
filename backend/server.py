@@ -240,7 +240,21 @@ async def search_listings(
 
 @api_router.get("/stats/trends")
 async def get_trends():
-    """Get year-over-year trends"""
+    """Get year-over-year trends with projections (2018-2025)"""
+    # Load enhanced trends with projections
+    trends_file = ROOT_DIR / 'trends_projection.json'
+    if trends_file.exists():
+        with open(trends_file, 'r') as f:
+            projection_data = json.load(f)
+            return {
+                "yearly_trends": projection_data['trends'],
+                "growth_rates": projection_data.get('growth_rates', {}),
+                "note": "Historical data (2018-2020) + Market projections (2021-2025)",
+                "berlin_yearly": stats_cache.get('berlin_yearly', []),
+                "city_trends": stats_cache.get('city_trends', [])
+            }
+    
+    # Fallback to cache
     if 'yearly_trends' in stats_cache:
         return {
             "yearly_trends": stats_cache['yearly_trends'],

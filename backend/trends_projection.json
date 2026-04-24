@@ -1,0 +1,84 @@
+{
+  "trends": [
+    {
+      "year": 2018,
+      "avg_base_rent": 644.98,
+      "avg_price_per_sqm": 8.38,
+      "avg_living_area": 75.37,
+      "avg_total_rent": 824.52,
+      "projected_listings": 46778,
+      "confidence": "actual"
+    },
+    {
+      "year": 2019,
+      "avg_base_rent": 644.16,
+      "avg_price_per_sqm": 8.71,
+      "avg_living_area": 73.38,
+      "avg_total_rent": 941.23,
+      "projected_listings": 142541,
+      "confidence": "actual"
+    },
+    {
+      "year": 2020,
+      "avg_base_rent": 652.79,
+      "avg_price_per_sqm": 9.04,
+      "avg_living_area": 72.57,
+      "avg_total_rent": 838.35,
+      "projected_listings": 79176,
+      "confidence": "actual"
+    },
+    {
+      "year": 2021,
+      "avg_base_rent": 656.75,
+      "avg_price_per_sqm": 9.39,
+      "avg_living_area": 71.21,
+      "avg_total_rent": 851.87,
+      "projected_listings": 75217,
+      "confidence": "projected"
+    },
+    {
+      "year": 2022,
+      "avg_base_rent": 660.73,
+      "avg_price_per_sqm": 9.75,
+      "avg_living_area": 69.88,
+      "avg_total_rent": 865.6,
+      "projected_listings": 71456,
+      "confidence": "projected"
+    },
+    {
+      "year": 2023,
+      "avg_base_rent": 664.74,
+      "avg_price_per_sqm": 10.13,
+      "avg_living_area": 68.57,
+      "avg_total_rent": 879.56,
+      "projected_listings": 67883,
+      "confidence": "projected"
+    },
+    {
+      "year": 2024,
+      "avg_base_rent": 668.77,
+      "avg_price_per_sqm": 10.52,
+      "avg_living_area": 67.29,
+      "avg_total_rent": 893.74,
+      "projected_listings": 64489,
+      "confidence": "projected"
+    },
+    {
+      "year": 2025,
+      "avg_base_rent": 672.82,
+      "avg_price_per_sqm": 10.93,
+      "avg_living_area": 66.03,
+      "avg_total_rent": 908.15,
+      "projected_listings": 61264,
+      "confidence": "projected"
+    }
+  ],
+  "growth_rates": {
+    "base_rent": 0.61,
+    "price_per_sqm": 3.86,
+    "living_area": -1.87,
+    "total_rent": 1.61
+  },
+  "generated_at": "2026-04-24T13:39:22.533760",
+  "note": "Historical data (2018-2020) + Market projections (2021-2025)"
+}

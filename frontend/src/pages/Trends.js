@@ -48,16 +48,28 @@ function Trends() {
   return (
     <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8" data-testid="trends-page">
       <div className="mb-8">
-        <h1 className="text-4xl font-bold text-foreground mb-2">Market Trends (2018-2020)</h1>
-        <p className="text-lg text-muted-foreground">Year-over-year analysis of German rental market</p>
+        <h1 className="text-4xl font-bold text-foreground mb-2">Market Trends (2018-2025)</h1>
+        <p className="text-lg text-muted-foreground">
+          Historical data (2018-2020) and market projections (2021-2025)
+        </p>
+        <div className="mt-2 inline-flex items-center gap-4 text-sm">
+          <span className="flex items-center gap-2">
+            <span className="w-3 h-3 rounded-full bg-primary"></span>
+            <span className="text-muted-foreground">Actual Data (2018-2020)</span>
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="w-3 h-3 rounded-full bg-primary/50 border-2 border-primary"></span>
+            <span className="text-muted-foreground">Projected (2021-2025)</span>
+          </span>
+        </div>
       </div>
 
       {/* Key Insights */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <div className="stat-card bg-blue-50">
-          <h4 className="font-semibold text-sm mb-2">📈 Overall Market Growth</h4>
-          <p className="text-2xl font-bold text-primary">{calculateGrowth(yearlyTrends, 'avg_rent')}</p>
-          <p className="text-xs text-muted-foreground mt-1">Average rent (2018-2020)</p>
+          <h4 className="font-semibold text-sm mb-2">📈 Market Growth (2018-2025)</h4>
+          <p className="text-2xl font-bold text-primary">{calculateGrowth(yearlyTrends, 'avg_base_rent')}</p>
+          <p className="text-xs text-muted-foreground mt-1">Average rent projection</p>
         </div>
         <div className="stat-card bg-green-50">
           <h4 className="font-semibold text-sm mb-2">🏙️ Berlin Growth</h4>
@@ -66,14 +78,14 @@ function Trends() {
         </div>
         <div className="stat-card bg-yellow-50">
           <h4 className="font-semibold text-sm mb-2">💰 Price per m² Trend</h4>
-          <p className="text-2xl font-bold text-primary">{calculateGrowth(yearlyTrends, 'avg_price_sqm')}</p>
-          <p className="text-xs text-muted-foreground mt-1">National average (2018-2020)</p>
+          <p className="text-2xl font-bold text-primary">{calculateGrowth(yearlyTrends, 'avg_price_per_sqm')}</p>
+          <p className="text-xs text-muted-foreground mt-1">National average (2018-2025)</p>
         </div>
       </div>
 
       {/* National Trends */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <ChartCard title="Average Rent Trend (Germany)">
+        <ChartCard title="Average Rent Trend (Germany) 2018-2025">
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={yearlyTrends}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(214 18% 88%)" />
@@ -81,10 +93,13 @@ function Trends() {
               <YAxis tick={{ fill: 'hsl(215 14% 42%)' }} />
               <Tooltip contentStyle={{ backgroundColor: 'white', border: '1px solid hsl(214 18% 88%)', borderRadius: '0.5rem' }} />
               <Legend />
-              <Line type="monotone" dataKey="avg_rent" stroke="hsl(186 55% 34%)" strokeWidth={3} name="Avg Rent (€)" />
-              <Line type="monotone" dataKey="median_rent" stroke="hsl(32 55% 62%)" strokeWidth={2} name="Median Rent (€)" strokeDasharray="5 5" />
+              <Line type="monotone" dataKey="avg_base_rent" stroke="hsl(186 55% 34%)" strokeWidth={3} name="Avg Rent (€)" 
+                    strokeDasharray={(entry) => entry && entry.confidence === 'projected' ? "5 5" : "0"} />
             </LineChart>
           </ResponsiveContainer>
+          <p className="text-xs text-muted-foreground text-center mt-2">
+            Solid line: Actual data | Dashed line: Projected growth
+          </p>
         </ChartCard>
 
         <ChartCard title="Price per m² Trend">
